@@ -72,7 +72,7 @@ python scripts/bili_login.py --upload-r2   # 登录后上传到 R2（需先配�
 
 ### 4. 运行
 
-- **定时**：已配置北京时间周一至周五 17:00 自动运行（在 `analyz_panzh` 生成上传 R2 之后）。
+- **触发**：已取消 GitHub `schedule` 定时，改为由外部服务（cron-job.org 等）在源项目上传 R2 后精确调用 `workflow_dispatch` 触发；也可在 Actions 页面手动 Run workflow。
 - **等待产物**：若触发时 R2 上还没有当天（`panzh/YYYYMMDD_analyz_panzh.txt`）的盘中分析，则每 60 秒检测一次，最长等待 90 分钟；仍检测不到则终止运行（可经 `WAIT_TIMEOUT`/`POLL_INTERVAL` 调整）。
 - **手动**：Actions 页面 → "盘中分析发布到B站专栏" → Run workflow，可指定 `file_key`（指定 R2 txt key，留空则等待当天盘中分析）或 `headed`（有头调试）。
 
